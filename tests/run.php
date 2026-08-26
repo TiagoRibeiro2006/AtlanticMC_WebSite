@@ -20,6 +20,7 @@ foreach ([
     'unit/Admin/MaintenanceModeTest.php',
     'unit/Store/ProductSearchTest.php',
     'unit/Store/CartAjaxTest.php',
+    'unit/Store/DiscontinuedCheckoutTest.php',
     'unit/Admin/AdminAnalyticsTest.php',
     'unit/Core/SiteHardeningTest.php',
     'unit/Admin/AdminFiltersTest.php',
