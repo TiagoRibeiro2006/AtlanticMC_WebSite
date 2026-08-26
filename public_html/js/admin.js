@@ -37,6 +37,7 @@ const updateAdminImagePreview = input => {
         image = document.createElement('img');
         image.dataset.adminImagePreviewImage = '';
         image.alt = '';
+        image.loading = 'lazy';
         preview.replaceChildren(image);
     }
 

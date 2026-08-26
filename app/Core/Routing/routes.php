@@ -13,6 +13,7 @@ function public_routes(): array
         'search' => ['path' => 'search', 'script' => 'search.php'],
         'cart' => ['path' => 'cart', 'script' => 'cart.php'],
         'checkout' => ['path' => 'checkout', 'script' => 'checkout.php'],
+        'discontinued' => ['path' => 'discontinued', 'script' => 'discontinued.php'],
         'login' => ['path' => 'login', 'script' => 'login.php'],
         'success' => ['path' => 'success', 'script' => 'success.php'],
         'privacy' => ['path' => 'privacy', 'script' => 'privacy.php'],

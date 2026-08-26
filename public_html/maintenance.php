@@ -11,7 +11,7 @@
     <section class="maintenance-card" aria-labelledby="maintenance-title">
         <header class="maintenance-topbar">
             <a class="maintenance-brand" href="<?= e(route_url('home')) ?>" aria-label="Atlantic SMP">
-                <img src="<?= e(url('assets/logo1.png')) ?>" alt="">
+                <img src="<?= e(url('assets/logo1.png')) ?>" alt="" loading="lazy">
                 <span>Atlantic SMP</span>
             </a>
 
@@ -20,7 +20,7 @@
                 <input type="hidden" name="language" value="<?= e($maintenanceNextLanguage) ?>">
                 <input type="hidden" name="return_to" value="<?= e(route_path('home')) ?>">
                 <button class="maintenance-language" type="submit" aria-label="<?= e(t('language.switch_to_' . $maintenanceNextLanguage)) ?>">
-                    <img src="<?= e(url($maintenanceLanguage === 'pt' ? 'assets/flag-pt.png' : 'assets/flag-en.png')) ?>" alt="" aria-hidden="true">
+                    <img src="<?= e(url($maintenanceLanguage === 'pt' ? 'assets/flag-pt.png' : 'assets/flag-en.png')) ?>" alt="" aria-hidden="true" loading="lazy">
                     <span><?= e(language_label($maintenanceLanguage)) ?></span>
                 </button>
             </form>

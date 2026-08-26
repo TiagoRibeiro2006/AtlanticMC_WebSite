@@ -6,7 +6,7 @@
             <span></span>
             <span></span>
             <span></span>
-            <img src="<?= e(url('assets/logo1.png')) ?>" alt="">
+            <img src="<?= e(url('assets/logo1.png')) ?>" alt="" loading="lazy">
         </div>
     </div>
 

@@ -1,8 +1,8 @@
 # Atlantic SMP Store
 
-Website oficial da **Atlantic SMP** para apresentar e gerir os produtos da loja do servidor Minecraft.
+Projeto da loja web da **Atlantic SMP**, um servidor Minecraft entretanto descontinuado.
 
-O projeto inclui uma área pública para jogadores e um painel de administração para gestão do conteúdo da loja.
+O repositório permanece online como demonstração técnica. A navegação, carrinho, descontos, validações e checkout continuam funcionais, mas o fluxo termina antes de qualquer pagamento real.
 
 ## Funcionalidades
 
@@ -17,7 +17,8 @@ O projeto inclui uma área pública para jogadores e um painel de administraçã
 - Carrinho de compras
 - Painel de administração
 - Modo de manutenção protegido
-- Preparação para integração com Tebex
+- Integração Tebex preservada no código
+- Modo de servidor descontinuado com bloqueio seguro de pagamentos
 
 ## Tecnologias
 
@@ -119,6 +120,12 @@ As configurações privadas devem ficar no ficheiro `.env` e nunca devem ser pub
 
 O `.env.example` contém apenas valores de exemplo e os nomes das variáveis suportadas pela aplicação.
 
+## Modo de demonstração
+
+`STORE_DISCONTINUED=true` é o comportamento seguro por defeito. O checkout valida localmente o carrinho e o destinatário, guarda apenas um resumo temporário na sessão e encaminha para a página de servidor descontinuado antes de criar uma encomenda ou contactar o Tebex.
+
+A integração Tebex foi mantida para documentar a arquitetura original, mas não é executada enquanto o modo de servidor descontinuado estiver ativo.
+
 ## Produção
 
 Em produção, o document root deve apontar para:
@@ -127,8 +134,6 @@ Em produção, o document root deve apontar para:
 public_html/
 ```
 
-A integração de pagamentos está preparada para **Tebex** e deve ser ativada apenas depois de configuradas as credenciais e os package IDs reais.
-
 ## Projeto
 
-Desenvolvido para a **Atlantic SMP**.
+Desenvolvido originalmente para a **Atlantic SMP** e preservado como projeto de demonstração.

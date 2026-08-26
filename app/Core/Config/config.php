@@ -180,6 +180,7 @@ function config(?string $key = null, mixed $default = null): mixed
                 'vat_rate' => (float) env_value('VAT_RATE', '0.23'),
                 'max_cart_quantity' => max(1, (int) env_value('MAX_CART_QUANTITY', '20')),
                 'allow_test_orders' => (bool) env_value('ALLOW_TEST_ORDERS', false),
+                'store_discontinued' => (bool) env_value('STORE_DISCONTINUED', true),
             ],
             'legal' => [
                 'operator_name' => (string) env_value('LEGAL_OPERATOR_NAME', env_value('APP_NAME', 'Atlantic SMP')),
