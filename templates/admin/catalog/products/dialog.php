@@ -204,8 +204,7 @@ $hasCategoryOptions = $adminCategoryOptions !== [];
                                 <img
                                     src="<?= e(url($productImage)) ?>"
                                     alt=""
-                                    data-admin-image-preview-image
-                                >
+                                    data-admin-image-preview-image loading="lazy">
                             <?php else: ?>
                                 <i class="fa-solid fa-image" aria-hidden="true" data-admin-image-preview-placeholder></i>
                             <?php endif; ?>

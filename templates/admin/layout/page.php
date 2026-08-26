@@ -24,8 +24,7 @@ $adminLanguageReturnTo = current_public_return_path();
                         class="language-flag"
                         src="<?= e(url($adminLanguage === 'pt' ? 'assets/flag-pt.png' : 'assets/flag-en.png')) ?>"
                         alt=""
-                        aria-hidden="true"
-                    >
+                        aria-hidden="true" loading="lazy">
                     <span class="language-code"><?= e(language_label($adminLanguage)) ?></span>
                 </button>
             </form>

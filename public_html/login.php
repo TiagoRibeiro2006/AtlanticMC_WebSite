@@ -28,8 +28,7 @@
                                     'login.avatar_alt',
                                     ['username' => $loginRecipient['username']]
                                 )
-                            ) ?>"
-                        >
+                            ) ?>" loading="lazy">
                         <i
                             class="fa-solid fa-cube"
                             aria-hidden="true"
@@ -85,8 +84,7 @@
                     <div class="login-avatar">
                         <img
                             src="<?= e(url('assets/steve.png')) ?>"
-                            alt="<?= e(t('login.default_avatar_alt')) ?>"
-                        >
+                            alt="<?= e(t('login.default_avatar_alt')) ?>" loading="lazy">
                         <i
                             class="fa-solid fa-user-plus"
                             aria-hidden="true"

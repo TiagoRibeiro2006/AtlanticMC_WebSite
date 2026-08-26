@@ -45,7 +45,7 @@
                         </span>
                     </div>
                     <div class="admin-home-banner-preview-image">
-                        <img src="" alt="" data-admin-home-banner-preview-image>
+                        <img src="" alt="" data-admin-home-banner-preview-image loading="lazy">
                     </div>
                 </div>
                 <p><?= e(t('admin.home_banner_preview_help')) ?></p>

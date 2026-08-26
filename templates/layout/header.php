@@ -21,11 +21,11 @@ $headerStartsBelowPrimary = current_route_name() !== 'home';
                 <span><small><?= e(t('header.join_our')) ?></small><strong>Discord</strong></span>
             </a>
             <a aria-label="<?= e(t('header.store_home_aria')) ?>" class="brand" href="<?= e(route_url('home')) ?>">
-                <img alt="Atlantic SMP" src="<?= e(url('assets/logo1.png')) ?>">
+                <img alt="Atlantic SMP" src="<?= e(url('assets/logo1.png')) ?>" loading="lazy">
             </a>
             <div class="header-link header-link--server">
                 <span class="header-server-icon" aria-hidden="true">
-                    <img src="<?= e(url('assets/ip.png')) ?>" alt="">
+                    <img src="<?= e(url('assets/ip.png')) ?>" alt="" loading="lazy">
                 </span>
                 <div class="server-addresses">
                     <button
@@ -56,10 +56,10 @@ $headerStartsBelowPrimary = current_route_name() !== 'home';
         <div class="container header-row">
             <a aria-label="<?= e(t('header.choose_recipient_aria')) ?>" class="user-card" href="<?= e(route_url('login')) ?>">
                 <?php if ($headerRecipient === null): ?>
-                    <img alt="<?= e(t('header.minecraft_avatar')) ?>" src="<?= e(url('assets/steve.png')) ?>">
+                    <img alt="<?= e(t('header.minecraft_avatar')) ?>" src="<?= e(url('assets/steve.png')) ?>" loading="lazy">
                     <span><small><?= e(t('header.logged_in_as')) ?></small><strong><?= e(t('header.guest')) ?></strong></span>
                 <?php else: ?>
-                    <img alt="<?= e(t('header.user_avatar', ['username' => $headerRecipient['username']])) ?>" src="<?= e($headerRecipient['avatar_url']) ?>">
+                    <img alt="<?= e(t('header.user_avatar', ['username' => $headerRecipient['username']])) ?>" src="<?= e($headerRecipient['avatar_url']) ?>" loading="lazy">
                     <span><small><?= e(t('header.logged_in_as')) ?></small><strong><?= e($headerRecipient['username']) ?></strong></span>
                 <?php endif; ?>
             </a>
@@ -82,8 +82,7 @@ $headerStartsBelowPrimary = current_route_name() !== 'home';
                             class="language-flag"
                             src="<?= e(url($headerLanguage === 'pt' ? 'assets/flag-pt.png' : 'assets/flag-en.png')) ?>"
                             alt=""
-                            aria-hidden="true"
-                        >
+                            aria-hidden="true" loading="lazy">
                         <span class="language-code"><?= e(language_label($headerLanguage)) ?></span>
                     </button>
                 </form>
