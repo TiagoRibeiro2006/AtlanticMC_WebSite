@@ -33,7 +33,7 @@
                             <?= csrf_field() ?>
                             <button class="button button--primary button--large button--wide" type="submit">
                                 <i class="fa-solid fa-lock"></i>
-                                <?= e(tebex_is_configured() ? t('checkout.continue_payment') : ((bool) config('app.allow_test_orders') ? t('checkout.create_test_order') : t('checkout.payment_unavailable'))) ?>
+                                <?= e(store_is_discontinued() ? t('checkout.continue_payment') : (tebex_is_configured() ? t('checkout.continue_payment') : ((bool) config('app.allow_test_orders') ? t('checkout.create_test_order') : t('checkout.payment_unavailable')))) ?>
                             </button>
                         </form>
                         <div class="checkout-features">
@@ -41,7 +41,7 @@
                             <div class="checkout-feature"><i class="fa-solid fa-database"></i><span><?= e(t('checkout.server_prices')) ?></span></div>
                             <div class="checkout-feature"><i class="fa-solid fa-receipt"></i><span><?= e(t('checkout.order_recorded')) ?></span></div>
                         </div>
-                        <?php if (!tebex_is_configured()): ?>
+                        <?php if (!store_is_discontinued() && !tebex_is_configured()): ?>
                             <div class="checkout-note"><i class="fa-solid fa-circle-info"></i><span><?= e((bool) config('app.allow_test_orders') ? t('checkout.test_mode') : t('checkout.tebex_unavailable')) ?></span></div>
                         <?php endif; ?>
                     </div>
