@@ -17,6 +17,7 @@ $assert(
     public_category_slug_from_request_uri('/custom-kits') === 'custom-kits'
         && public_category_slug_from_request_uri('/cart') === null
         && category_path('custom-kits') === 'custom-kits'
+        && category_url('custom-kits') === route_url('search', ['category' => 'custom-kits'])
         && safe_return_path('/custom-kits?source=store', '') === 'custom-kits?source=store',
     'Dynamic category slugs resolve to clean public paths without colliding with reserved routes.'
 );
@@ -28,10 +29,7 @@ $throws(
 $assert(
     array_keys(public_routes()) === [
         'home',
-        'ranks',
-        'rubis',
-        'keys',
-        'boosters',
+        'product',
         'search',
         'cart',
         'checkout',
@@ -45,7 +43,7 @@ $assert(
         'faq',
         'admin',
     ],
-    'The shared public route table remains stable while catalogue categories become dynamic.'
+    'The shared public route table has one catalogue page.'
 );
 $assert(
     in_array('categories', ADMIN_SECTIONS, true)
@@ -55,6 +53,6 @@ $assert(
         && is_file($root . '/public_html/actions/admin_delete_category.php')
         && is_file($root . '/public_html/category.php')
         && is_file($root . '/controllers/Store/category.php')
-        && is_file($root . '/controllers/Store/catalog.php'),
+        && is_file($root . '/controllers/Store/search.php'),
     'Dynamic category administration, migrations and public storefront routing are present.'
 );

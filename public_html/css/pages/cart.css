@@ -1,9 +1,7 @@
 .cart-panel {
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 1.25rem;
     background: var(--surface);
-    box-shadow: var(--shadow);
 }
 
 .cart-header {
@@ -73,7 +71,6 @@
 .cart-item-image img {
     width: 4.375rem;
     height: 4.375rem;
-    border-radius: 0.625rem;
     object-fit: contain;
 }
 
@@ -107,7 +104,6 @@
     height: 2.25rem;
     place-items: center;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
     background: var(--surface-2);
     cursor: pointer;
 }

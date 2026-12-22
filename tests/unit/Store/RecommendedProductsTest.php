@@ -13,18 +13,16 @@ $assert(
     'Recommended products use five managed slots with database migrations and administrator actions.'
 );
 
-$homeTemplate = file_get_contents($root . '/public_html/index.php');
+$homeTemplate = file_get_contents($root . '/templates/home/page.php');
 $adminRecommendedTemplate = file_get_contents($root . '/templates/admin/home/recommended-products.php');
 $adminJavaScript = file_get_contents($root . '/public_html/js/admin.js');
 
 $assert(
     is_string($homeTemplate)
         && str_contains($homeTemplate, 'homeRecommendedProducts')
-        && str_contains($homeTemplate, 'home-recommended-grid')
-        && str_contains($homeTemplate, 'home-section-title-box')
-        && str_contains($homeTemplate, 'home-section-divider')
-        && str_contains($homeTemplate, "home.store_title")
-        && !str_contains($homeTemplate, "home.recommended_text")
+        && str_contains($homeTemplate, 'home-recommended-title')
+        && str_contains($homeTemplate, 'home-product')
+        && str_contains($homeTemplate, 'category_url')
         && is_string($adminRecommendedTemplate)
         && str_contains($adminRecommendedTemplate, 'data-admin-recommended-grid')
         && str_contains($adminRecommendedTemplate, 'data-admin-recommended-edit')

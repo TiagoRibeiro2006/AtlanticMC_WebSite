@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-$homeTemplate = file_get_contents($root . '/public_html/index.php');
+$homeTemplate = file_get_contents($root . '/templates/home/page.php');
 $adminTemplate = file_get_contents($root . '/templates/admin/home/category-layout.php');
 $adminJavaScript = file_get_contents($root . '/public_html/js/admin.js');
 $adminController = file_get_contents($root . '/controllers/Admin/admin.php');
@@ -20,7 +20,7 @@ $assert(
     is_string($homeTemplate)
         && str_contains($homeTemplate, 'homeTopCategory')
         && str_contains($homeTemplate, 'homeBottomCategory')
-        && str_contains($homeTemplate, 'templates/home/category-banner.php')
+        && str_contains($homeTemplate, '/home/category-banner.php')
         && !str_contains($homeTemplate, 'homeHeroCategory'),
     'The homepage renders optional top and bottom category banners from the managed layout.'
 );

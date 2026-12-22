@@ -27,7 +27,7 @@ declare(strict_types=1);
     $homeCategorySlugs = array_column(home_store_categories(), 'slug');
     $assert(
         in_array('test-category', $homeCategorySlugs, true)
-            && category_configuration('test-category')['heading'] === 'Test Category',
+            && store_category_name('test-category') === 'Test Category',
         'Active dynamic categories appear on the homepage and receive a generic catalogue page configuration.'
     );
 

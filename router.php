@@ -54,18 +54,6 @@ if ($relativePath !== $trimmedPath) {
         );
         exit;
     }
-
-    $categorySlug = public_category_slug_from_path($trimmedPath);
-
-    if ($categorySlug !== null) {
-        $location = category_url($categorySlug);
-        header(
-            'Location: ' . ($queryString === '' ? $location : $location . '?' . $queryString),
-            true,
-            301
-        );
-        exit;
-    }
 }
 
 $publicRoot = __DIR__ . '/public_html';
@@ -82,6 +70,10 @@ if ($requestPath === '/') {
     $targetScript = $publicRoot . '/' . $route['script'];
 } else {
     $categorySlug = public_category_slug_from_path($trimmedPath);
+
+    if ($categorySlug === null) {
+        $categorySlug = legacy_category_slug_from_script($trimmedPath);
+    }
 
     if ($categorySlug === null) {
         render_not_found_page();

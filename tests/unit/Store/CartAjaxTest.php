@@ -10,12 +10,11 @@ $searchTemplate = file_get_contents($root . '/templates/store/search.php');
 
 $assert(
     is_string($productCard)
-        && str_contains($productCard, 'data-quantity-stepper')
-        && str_contains($productCard, 'data-quantity-decrease')
-        && str_contains($productCard, 'data-quantity-increase')
+        && str_contains($productCard, 'name="quantity" value="1"')
+        && !str_contains($productCard, 'data-quantity-stepper')
         && str_contains($productCard, 'data-ajax-cart')
         && !str_contains($productCard, '<select class="field product-quantity"'),
-    'Product cards use quantity steppers and keep AJAX add-to-cart behavior.'
+    'Product cards add one item at a time through the existing AJAX cart flow.'
 );
 
 $assert(

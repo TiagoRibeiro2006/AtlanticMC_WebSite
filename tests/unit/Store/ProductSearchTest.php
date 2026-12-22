@@ -34,7 +34,7 @@ $assert(
 $searchPage = file_get_contents($root . '/public_html/search.php');
 $searchTemplate = file_get_contents($root . '/templates/store/search.php');
 $searchAlgorithm = file_get_contents($root . '/app/Store/Search/product_search.php');
-$homePage = file_get_contents($root . '/public_html/index.php');
+$homePage = file_get_contents($root . '/templates/home/page.php');
 
 $assert(
     is_string($searchPage)
@@ -45,6 +45,6 @@ $assert(
         && str_contains($searchAlgorithm, 'product_search_score')
         && is_string($homePage)
         && str_contains($homePage, "route_url('search')")
-        && str_contains($homePage, 'category-card--search'),
-    'The storefront exposes a dedicated search route, filter controls, shared product cards, and a Shop search tile.'
+        && str_contains($homePage, 'home.menu_catalog'),
+    'The storefront exposes a dedicated search route, filter controls, shared product cards, and the homepage menu link.'
 );

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atlantic SMP — Loja</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+    <style>
+        :root {
+            --navy: #172b42;
+            --panel: #1c334d;
+            --line: #304b66;
+            --blue: #3278b8;
+            --muted: #b6c5d6;
+            background: #12363c;
+            color: white;
+            font: 1rem/1.5 "Open Sans", Arial, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body, h1, h2, h3, p { margin: 0; }
+        a { color: inherit; text-decoration: none; }
+        a:focus-visible { outline: 3px solid #9de3ff; outline-offset: 3px; }
+        .wrap { width: min(1320px, 94%); margin-inline: auto; }
+        h1 {
+            font-family: Silkscreen, ui-monospace, monospace;
+            line-height: 1.15;
+        }
+        .store-image {
+            display: inline-grid;
+            place-items: center;
+            flex: none;
+            width: 42px;
+            aspect-ratio: 1;
+            background: #385e80;
+            color: #e1f1ff;
+            font: 600 10px "Open Sans", sans-serif;
+            letter-spacing: .03em;
+        }
+        .site-header { background: #102c36; border-bottom: 3px solid #34717a; }
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding-block: 8px;
+        }
+        .nav-categories { display: flex; flex-wrap: wrap; gap: 8px; }
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 8px 12px;
+            border: 2px solid #38616d;
+            background: #193843;
+            box-shadow: inset 0 0 0 1px #254e5c;
+            font: 700 .85rem/1.2 Silkscreen, ui-monospace, monospace;
+        }
+        .nav-button:hover { background: #285460; border-color: #9bdcee; }
+        .nav-button:active { background: #102c36; }
+        .brand { color: #a4e6ed; }
+        .brand .store-image { width: 22px; background: transparent; }
+        .nav-featured { margin-inline-start: auto; border-color: #6ab3ca; color: #d3f2f8; }
+        .site-footer { background: #102c36; border-top: 2px solid #34717a; color: #b6c5d6; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+            gap: 32px;
+            padding-block: 48px;
+        }
+        .footer-grid nav { display: grid; align-content: start; justify-items: start; gap: 8px; }
+        .footer-brand, .footer-grid h2 {
+            color: #a4e6ed;
+            font: 700 1rem/1.3 Silkscreen, ui-monospace, monospace;
+        }
+        .footer-grid p { margin-top: 10px; }
+        .site-footer a:hover { color: white; text-decoration: underline; }
+        .footer-bottom, .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+        .footer-bottom { justify-content: space-between; border-top: 1px solid #34717a; padding-block: 18px; font-size: .9rem; }
+        @media (max-width: 760px) {
+            .nav-categories { order: 1; width: 100%; }
+        }
+        @media (max-width: 380px) {
+            .nav-button { padding-inline: 8px; font-size: .75rem; }
+        }
+        .store-image { object-fit: contain; image-rendering: pixelated; }
+        .ocean-menu {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            min-height: 100svh;
+            padding: clamp(44px, 8vh, 100px) 20px clamp(120px, 31vh, 320px);
+            text-align: center;
+            background: #103f47;
+        }
+        .ocean-menu::before, .ocean-menu::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+        .ocean-menu::before {
+            background: url("public_html/assets/atlantic-menu-ocean.gif") center bottom / cover no-repeat;
+            image-rendering: pixelated;
+        }
+        .ocean-menu::after { background: linear-gradient(to bottom, rgb(5 26 33 / 23%) 0 64%, #12363c 100%); }
+        h1 {
+            font-size: clamp(2rem, 7vw, 5.5rem);
+            letter-spacing: -.05em;
+            color: #b7eef0;
+            text-shadow: 0 3px #285c69, 0 6px #163c4b, 0 9px #102c36;
+        }
+        .ocean-menu p { color: #e3f3f5; text-shadow: 0 2px #102c36; }
+        .menu-actions {
+            display: grid;
+            gap: 10px;
+            width: min(100%, 280px);
+            margin-top: 8px;
+        }
+        .menu-button {
+            display: grid;
+            place-items: center;
+            min-height: 44px;
+            padding: 8px 18px;
+            font: 700 1rem/1.2 Silkscreen, ui-monospace, monospace;
+            background: #1b424c;
+            border: 2px solid #6ab3ca;
+            box-shadow: inset 0 0 0 2px #295865, 0 4px #0e2e38;
+        }
+        .menu-button-primary { background: #245c64; }
+        .menu-button:hover { background: #30717b; border-color: #b7eef0; }
+        .menu-button:active { transform: translateY(3px); box-shadow: 0 1px #0e2e38; }
+        @media (prefers-reduced-motion: reduce) {
+            .ocean-menu::before { background-image: url("public_html/assets/atlantic-menu-ocean.png"); }
+        }
+        .explore, .explore-help {
+            padding: clamp(24px, 5vw, 52px);
+            background: #103f47;
+            border: 1px solid #34717a;
+        }
+        .explore { margin-block: 0 16px; background: transparent; border: 0; padding-top: clamp(28px, 5vw, 64px); }
+        .explore-help {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+        .explore h2, .explore-help h2 {
+            font: 700 clamp(1.15rem, 3vw, 1.65rem)/1.25 Silkscreen, ui-monospace, monospace;
+            margin-bottom: 12px;
+        }
+        .explore-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .explore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+        .explore-card, .explore-panel { border: 1px solid #34717a; background: #103f47; }
+        .explore-card { padding: 18px; }
+        .explore-card:hover { background: #285460; border-color: #9bdcee; }
+        .explore-card h3, .explore-panel h2 { font-family: Silkscreen, ui-monospace, monospace; margin: 0 0 8px; }
+        .explore-card p, .explore-panel p { color: #d3e6e9; }
+        .explore-panel { margin-bottom: 16px; padding: clamp(24px, 5vw, 52px); }
+        .explore-panel .nav-button { margin-top: 16px; }
+        button.nav-button { color: inherit; cursor: pointer; }
+        button:focus-visible { outline: 3px solid #9de3ff; outline-offset: 3px; }
+        .treasure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); align-items: start; gap: 24px; }
+        .treasure-status { margin-top: 14px; min-height: 3em; font-weight: 700; }
+        .treasure-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: min(100%, 280px); }
+        .treasure-cell {
+            aspect-ratio: 1;
+            background: #1b424c;
+            border: 1px solid #6ab3ca;
+            color: #effbfb;
+            font: 700 .9rem Silkscreen, ui-monospace, monospace;
+            cursor: pointer;
+        }
+        .treasure-cell:hover { background: #30717b; }
+        .treasure-cell[aria-disabled="true"] { cursor: default; }
+        .treasure-cell.is-probed { background: #11353e; }
+        .treasure-cell.is-found { background: #5a492b; border-color: #e8c77e; }
+        @media (max-width: 650px) {
+            .treasure { grid-template-columns: 1fr; }
+        }
+        .suggested-card { display: grid; align-content: start; gap: 8px; }
+        .suggested-card .store-image { width: 52px; margin-bottom: 4px; background: transparent; }
+        .suggested-card h3 { margin: 0; }
+        .explore { padding-block: clamp(48px, 7vw, 96px); }
+        .explore-panel, .explore-help {
+            padding-block: clamp(40px, 7vw, 88px);
+            margin-bottom: clamp(24px, 4vw, 48px);
+        }
+        .explore-card {
+            min-height: clamp(130px, 15vw, 210px);
+            padding: clamp(20px, 3vw, 36px);
+        }
+        .suggested-card {
+            min-height: clamp(185px, 20vw, 270px);
+            gap: 12px;
+        }
+        .suggested-card .store-image { width: clamp(52px, 6vw, 72px); }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="wrap site-nav" aria-label="Navega&ccedil;&atilde;o da loja">
+            <a class="nav-button brand" href="teste.html"><img class="store-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAG1BMVEUAAAAdwtEflrEhgKEdbY0PWHUNSF8LOk0IIFSR1f/0AAAAAXRSTlMAQObYZgAAAFlJREFUeNp1j1sKwEAIA+0mxtz/xKUKfcHO3wwqGBtI8qNYC08iVgPdfhwdoF9gxfgAMKsDRgH2SCUxkOkrVClJMmX3kVJd2JZjgrJROV5lfLDVO/Fg25u/TzEUAp4LVS52AAAAAElFTkSuQmCC" alt=""> Atlantic SMP</a>
+            <div class="nav-categories">
+                <a class="nav-button" href="http://localhost:8000/ranks">Ranks</a>
+                <a class="nav-button" href="http://localhost:8000/keys">Chaves</a>
+                <a class="nav-button" href="http://localhost:8000/rubis">Rubis</a>
+                <a class="nav-button" href="http://localhost:8000/boosters">Cora&ccedil;&otilde;es</a>
+            </div>
+            <a class="nav-button nav-featured" href="http://localhost:8000/search">Cat&aacute;logo</a>
+        </nav>
+    </header>
+    <main>
+    <section class="ocean-menu" aria-labelledby="home-title">
+        <h1 id="home-title">Atlantic</h1>
+
+        <div class="menu-actions">
+            <a class="menu-button menu-button-primary" href="http://localhost:8000/discontinued">Jogar</a>
+            <a class="menu-button" href="http://localhost:8000/search">Cat&aacute;logo</a>
+            <a class="menu-button" href="http://localhost:8000/faq">Ajuda</a>
+        </div>
+
+        </section>
+        <section class="wrap explore" id="explorar" aria-labelledby="explore-title">
+            <h2 id="explore-title">Explorar a loja</h2>
+            <div class="explore-grid">
+                <a class="explore-card" href="http://localhost:8000/ranks">
+                    <h3>Ranks</h3>
+                    <p>Compara as vantagens de cada rank.</p>
+                </a>
+                <a class="explore-card" href="http://localhost:8000/keys">
+                    <h3>Chaves</h3>
+                    <p>V&ecirc; as chaves dispon&iacute;veis para abrir caixas.</p>
+                </a>
+                <a class="explore-card" href="http://localhost:8000/rubis">
+                    <h3>Rubis</h3>
+                    <p>Explora os pacotes da moeda do servidor.</p>
+                </a>
+                <a class="explore-card" href="http://localhost:8000/boosters">
+                    <h3>Cora&ccedil;&otilde;es</h3>
+                    <p>Descobre as op&ccedil;&otilde;es de vida extra.</p>
+                </a>
+            </div>
+        </section>
+        <section class="wrap explore-panel" aria-labelledby="suggested-title">
+            <h2 id="suggested-title">Itens sugeridos</h2>
+            <div class="explore-grid">
+                <a class="explore-card suggested-card" href="http://localhost:8000/ranks">
+                    <img class="store-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAIVBMVEUAAAD////V//ah++hK7dks4NggxbUaqqcckZoRcnoUXlN/hNeyAAAAAXRSTlMAQObYZgAAAFxJREFUeNqNjzkOxDAMAyORS1n8/4MXyGEnQIpMN1Po2L7S3f3wiMi+O4mUbw4kKK8QGUl6OQmUyldIAhgrhABw1BWSrKqSxjnELEmqucW/I2Ae4kEC8jbxzvubfzBNAqq5tnU2AAAAAElFTkSuQmCC" alt="">
+                    <h3>Rank Sailor</h3>
+                    <p>Kit Sailor, mais casas e prioridade na fila.</p>
+                </a>
+                <a class="explore-card suggested-card" href="http://localhost:8000/keys">
+                    <img class="store-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAMFBMVEUAAAD8mYL/mVGhnpTWe1uFg3rBWjZscWuaUDhSWlGEQy1FSkJtNCE3OzVUKBopKCi4bYGuAAAAAXRSTlMAQObYZgAAAFpJREFUeNpjYGDg3r37AwMI7DQOnw9mbC0vrwcztmtOmg9hTK6EiPDOvQlRzH9rLYTB+2P9BQYwONHHAAHHYIwjeVDGwYwzUIaIH5Th9wCqxiUHwnj37h0DAwA6LB9nJOgxbwAAAABJRU5ErkJggg==" alt="">
+                    <h3>Chave Atlantic</h3>
+                    <p>Abre uma caixa Atlantic.</p>
+                </a>
+                <a class="explore-card suggested-card" href="http://localhost:8000/rubis">
+                    <img class="store-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAElBMVEUAAABypJi02Mrf6dyRxbdJZFyq4sfdAAAAAXRSTlMAQObYZgAAAERJREFUeNqdjzEKwDAQw2qf9f8vlxyBXMbWmzQI/PyepJtdng7XmpnGTpgJAVeCJQ9Xobh0OKR1i7jZ3lWS0NtVgC+vXnn5AR5KL7HZAAAAAElFTkSuQmCC" alt="">
+                    <h3>1 000 Rubis</h3>
+                    <p>Pacote pequeno da moeda do servidor.</p>
+                </a>
+                <a class="explore-card suggested-card" href="http://localhost:8000/boosters">
+                    <img class="store-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAMklEQVR42mMgCfwXFv4PwshsTAUnToAkMDC6KfgV7cahYDe6lbsJKEAoxK0AUyEDOQAAutFIVzJEk3oAAAAASUVORK5CYII=" alt="">
+                    <h3>5 Cora&ccedil;&otilde;es extra</h3>
+                    <p>Aumenta a tua vida m&aacute;xima.</p>
+                </a>
+            </div>
+        </section>
+        <section class="wrap explore-panel" aria-labelledby="guide-title">
+            <h2 id="guide-title">Por onde come&ccedil;ar?</h2>
+            <p>Se j&aacute; sabes o que procuras, abre o cat&aacute;logo para pesquisar. Se est&aacute;s indeciso, come&ccedil;a pelos ranks e compara as vantagens.</p>
+            <a class="nav-button" href="http://localhost:8000/search">Pesquisar no cat&aacute;logo</a>
+        </section>
+        <section class="wrap explore-panel treasure" aria-labelledby="treasure-title">
+            <div>
+                <h2 id="treasure-title">Ca&ccedil;a ao tesouro</h2>
+                <p>H&aacute; um ba&uacute; escondido no recife. Sonda uma casa e segue as pistas de dist&acirc;ncia. Tens seis tentativas.</p>
+                <p id="treasure-status" class="treasure-status" role="status">Escolhe uma casa para come&ccedil;ar.</p>
+                <button class="nav-button" id="treasure-reset" type="button">Novo mergulho</button>
+                <noscript><p>Ativa o JavaScript para jogar.</p></noscript>
+            </div>
+            <div class="treasure-grid" id="treasure-grid" role="group" aria-label="Recife de quatro por quatro casas"></div>
+        </section>
+        <section class="wrap explore-help" aria-labelledby="help-title">
+            <div>
+                <h2 id="help-title">Precisas de ajuda?</h2>
+                <p>Consulta as perguntas frequentes ou as regras do servidor.</p>
+            </div>
+            <div class="explore-links">
+                <a class="nav-button" href="http://localhost:8000/faq">FAQ</a>
+                <a class="nav-button" href="http://localhost:8000/rules">Regras</a>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <section aria-label="Atlantic SMP">
+                <strong class="footer-brand">Atlantic SMP</strong>
+                <p>Loja do servidor Minecraft Atlantic SMP.</p>
+            </section>
+            <nav aria-labelledby="footer-explore">
+                <h2 id="footer-explore">Explorar</h2>
+                <a href="teste.html">In&iacute;cio</a>
+                <a href="#explorar">Explorar a loja</a>
+                <a href="http://localhost:8000/search">Cat&aacute;logo</a>
+            </nav>
+            <nav aria-labelledby="footer-shop">
+                <h2 id="footer-shop">Loja</h2>
+                <a href="http://localhost:8000/ranks">Ranks</a>
+                <a href="http://localhost:8000/keys">Chaves</a>
+                <a href="http://localhost:8000/rubis">Rubis</a>
+                <a href="http://localhost:8000/boosters">Cora&ccedil;&otilde;es</a>
+            </nav>
+            <nav aria-labelledby="footer-help">
+                <h2 id="footer-help">Servidor</h2>
+                <a href="http://localhost:8000/discontinued">Estado do servidor</a>
+                <a href="http://localhost:8000/faq">Perguntas frequentes</a>
+                <a href="http://localhost:8000/rules">Regras</a>
+            </nav>
+        </div>
+        <div class="wrap footer-bottom">
+            <span>&copy; 2026 Atlantic SMP</span>
+            <nav aria-label="Informa&ccedil;&atilde;o legal">
+                <a href="http://localhost:8000/terms">Termos e Condi&ccedil;&otilde;es</a>
+                <a href="http://localhost:8000/privacy">Pol&iacute;tica de Privacidade</a>
+            </nav>
+        </div>
+    </footer>
+    <script>
+        const treasureGrid = document.getElementById("treasure-grid");
+        const treasureStatus = document.getElementById("treasure-status");
+        const size = 4;
+        const maxAttempts = 6;
+        let treasure;
+        let attempts;
+        let finished;
+
+        function resetTreasure() {
+            treasure = Math.floor(Math.random() * size * size);
+            attempts = 0;
+            finished = false;
+            treasureStatus.textContent = "Escolhe uma casa para começar.";
+            for (const cell of treasureGrid.children) {
+                cell.textContent = "?";
+                cell.className = "treasure-cell";
+                cell.removeAttribute("aria-disabled");
+                cell.setAttribute("aria-label", cell.dataset.label);
+            }
+        }
+
+        function revealTreasure() {
+            const cell = treasureGrid.children[treasure];
+            cell.textContent = "Baú";
+            cell.classList.add("is-found");
+            cell.setAttribute("aria-label", cell.dataset.label + ", baú");
+            for (const button of treasureGrid.children) {
+                button.setAttribute("aria-disabled", "true");
+            }
+            finished = true;
+        }
+
+        function probeCell(event) {
+            const cell = event.currentTarget;
+            if (finished || cell.hasAttribute("aria-disabled")) {
+                return;
+            }
+
+            attempts++;
+            const index = Number(cell.dataset.index);
+            if (index === treasure) {
+                treasureStatus.textContent = "Encontraste o baú! Tentativas usadas: " + attempts + ".";
+                revealTreasure();
+                return;
+            }
+
+            const distance = Math.abs(Math.floor(index / size) - Math.floor(treasure / size))
+                + Math.abs(index % size - treasure % size);
+            cell.textContent = distance;
+            cell.classList.add("is-probed");
+            cell.setAttribute("aria-disabled", "true");
+            cell.setAttribute("aria-label", cell.dataset.label + ", distância " + distance);
+
+            const remaining = maxAttempts - attempts;
+            if (remaining === 0) {
+                treasureStatus.textContent = "Acabaram as tentativas. O baú estava na casa destacada.";
+                revealTreasure();
+                return;
+            }
+            treasureStatus.textContent = "Distância até ao baú: " + distance + ". Tentativas restantes: " + remaining + ".";
+        }
+
+        for (let index = 0; index < size * size; index++) {
+            const cell = document.createElement("button");
+            cell.type = "button";
+            cell.dataset.index = index;
+            cell.dataset.label = "Linha " + (Math.floor(index / size) + 1) + ", coluna " + (index % size + 1);
+            cell.addEventListener("click", probeCell);
+            treasureGrid.append(cell);
+        }
+
+        document.getElementById("treasure-reset").addEventListener("click", resetTreasure);
+        resetTreasure();
+    </script>
+</body>
+</html>

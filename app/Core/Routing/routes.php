@@ -6,10 +6,7 @@ function public_routes(): array
 {
     return [
         'home' => ['path' => '', 'script' => 'index.php'],
-        'ranks' => ['path' => 'ranks', 'script' => 'ranks.php'],
-        'rubis' => ['path' => 'rubis', 'script' => 'rubis.php'],
-        'keys' => ['path' => 'keys', 'script' => 'keys.php'],
-        'boosters' => ['path' => 'boosters', 'script' => 'boosters.php'],
+        'product' => ['path' => 'product', 'script' => 'product.php'],
         'search' => ['path' => 'search', 'script' => 'search.php'],
         'cart' => ['path' => 'cart', 'script' => 'cart.php'],
         'checkout' => ['path' => 'checkout', 'script' => 'checkout.php'],
@@ -28,6 +25,21 @@ function public_routes(): array
 function legacy_category_slugs(): array
 {
     return ['ranks', 'rubis', 'keys', 'boosters'];
+}
+
+function legacy_category_slug_from_script(string $path): ?string
+{
+    if (!str_ends_with($path, '.php')) {
+        return null;
+    }
+
+    $slug = substr($path, 0, -4);
+
+    if (in_array($slug, legacy_category_slugs(), true)) {
+        return $slug;
+    }
+
+    return null;
 }
 
 function reserved_category_slugs(): array
@@ -49,7 +61,7 @@ function reserved_category_slugs(): array
     foreach (public_routes() as $route) {
         $path = (string) ($route['path'] ?? '');
 
-        if ($path !== '' && !in_array($path, legacy_category_slugs(), true)) {
+        if ($path !== '') {
             $reserved[] = $path;
         }
     }
@@ -101,7 +113,7 @@ function category_path(string $slug): string
 
 function category_url(string $slug): string
 {
-    return url(category_path($slug));
+    return route_url('search', ['category' => category_path($slug)]);
 }
 
 function public_route_name_from_request_uri(string $requestUri): ?string
@@ -221,6 +233,12 @@ function normalize_public_path(string $path): string
 
     $pathPart = ltrim((string) ($parts['path'] ?? ''), '/');
 
+    $legacySlug = legacy_category_slug_from_script($pathPart);
+
+    if ($legacySlug !== null) {
+        $pathPart = $legacySlug;
+    }
+
     foreach (public_routes() as $route) {
         if ($pathPart === $route['script'] || $pathPart === $route['path']) {
             $pathPart = $route['path'];
@@ -329,6 +347,10 @@ function safe_return_path(?string $path, string $fallback = ''): string
 
         if ($matchedPath === null) {
             $matchedPath = public_category_slug_from_path($requestedPath);
+
+            if ($matchedPath === null) {
+                $matchedPath = legacy_category_slug_from_script($requestedPath);
+            }
         }
     }
 

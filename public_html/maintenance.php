@@ -4,14 +4,11 @@
 <?php require dirname(__DIR__) . '/templates/layout/head.php'; ?>
 <body class="<?= e($bodyClass) ?>">
 <main class="maintenance-shell" id="main">
-    <div class="maintenance-grid" aria-hidden="true"></div>
-    <div class="maintenance-glow maintenance-glow--one" aria-hidden="true"></div>
-    <div class="maintenance-glow maintenance-glow--two" aria-hidden="true"></div>
 
     <section class="maintenance-card" aria-labelledby="maintenance-title">
         <header class="maintenance-topbar">
             <a class="maintenance-brand" href="<?= e(route_url('home')) ?>" aria-label="Atlantic SMP">
-                <img src="<?= e(url('assets/logo1.png')) ?>" alt="" loading="lazy">
+                <img src="<?= e(url('assets/ocean/heart_of_the_sea.png')) ?>" alt="" loading="lazy">
                 <span>Atlantic SMP</span>
             </a>
 

@@ -9,9 +9,7 @@
     width: min(31.25rem, 100%);
     padding: clamp(1.625rem, 6vw, 2.875rem);
     border: 1px solid var(--border);
-    border-radius: 1.375rem;
     background: var(--surface);
-    box-shadow: var(--shadow);
     text-align: center;
 }
 
@@ -24,7 +22,6 @@
     height: 2.625rem;
     place-items: center;
     border: 1px solid var(--border);
-    border-radius: 0.6875rem;
     background: var(--surface-2);
     text-decoration: none;
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
@@ -46,7 +43,6 @@
     width: 7.25rem;
     height: 7.25rem;
     border: 3px solid var(--primary);
-    border-radius: 1.125rem;
     object-fit: cover;
 }
 
@@ -58,7 +54,6 @@
     width: 2.1875rem;
     height: 2.1875rem;
     place-items: center;
-    border-radius: 50%;
     background: var(--surface-2);
     color: var(--muted);
 }
@@ -101,7 +96,6 @@
     justify-content: center;
     gap: 0.5625rem;
     border: 1px solid var(--border);
-    border-radius: 0.6875rem;
     background: var(--surface-2);
     font-weight: 700;
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
@@ -115,8 +109,7 @@
 
 .platform-option input:checked + .platform-btn {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, 0.15);
-    box-shadow: 0 0 0 1px rgba(108, 92, 231, 0.22);
+    background: rgba(106, 179, 202, 0.15);
 }
 
 .platform-option input:focus-visible + .platform-btn {
@@ -139,7 +132,6 @@
 .platform-status {
     padding: 0.1875rem 0.375rem;
     border: 1px solid var(--border);
-    border-radius: 999px;
     color: var(--muted);
     font-size: 0.58rem;
     font-weight: 800;
@@ -190,7 +182,6 @@
     gap: 1rem;
     padding: 0.75rem 0.875rem;
     border: 1px solid var(--border);
-    border-radius: 0.6875rem;
     background: var(--surface-2);
 }
 

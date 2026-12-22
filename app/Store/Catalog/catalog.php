@@ -112,39 +112,3 @@ function products_by_ids(array $ids): array
 
     return $products;
 }
-
-function category_configuration(string $category): array
-{
-    $storeCategory = store_category_by_slug($category, false);
-
-    if ($storeCategory === null) {
-        throw new InvalidArgumentException(t('catalog.unknown_category'));
-    }
-
-    $slug = (string) $storeCategory['slug'];
-    $name = (string) $storeCategory['name'];
-    $configuration = [
-        'title' => (string) config('app.name') . ' - ' . $name,
-        'heading' => $name,
-        'description' => t('catalog.category.description', ['category' => $name]),
-        'bodyClass' => 'page-category',
-        'styles' => ['css/pages/catalog.css'],
-    ];
-
-    if ($slug === 'ranks') {
-        $configuration['description'] = t('catalog.ranks.description');
-        $configuration['bodyClass'] = 'page-ranks';
-        $configuration['styles'][] = 'css/pages/ranks.css';
-    } elseif ($slug === 'rubis') {
-        $configuration['description'] = t('catalog.rubis.description');
-        $configuration['bodyClass'] = 'page-rubis';
-    } elseif ($slug === 'keys') {
-        $configuration['description'] = t('catalog.keys.description');
-        $configuration['bodyClass'] = 'page-keys';
-    } elseif ($slug === 'boosters') {
-        $configuration['description'] = t('catalog.boosters.description');
-        $configuration['bodyClass'] = 'page-boosters';
-    }
-
-    return $configuration;
-}

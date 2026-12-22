@@ -11,42 +11,17 @@ $adminJavaScript = file_get_contents(
     $root . '/public_html/js/admin.js'
 );
 
-$headerJavaScript = file_get_contents(
-    $root . '/public_html/js/header.js'
-);
-
-$headerTemplate = file_get_contents(
-    $root . '/templates/layout/header.php'
-);
-
-$headerStyles = file_get_contents(
-    $root . '/public_html/css/components.css'
-);
-
-$assert(
-    is_string($headerJavaScript)
-        && str_contains($headerJavaScript, 'data-smart-header')
-        && str_contains($headerJavaScript, 'initialPrimaryOffset')
-        && str_contains($headerJavaScript, 'is-hidden')
-        && str_contains($headerJavaScript, 'is-fixed'),
-    'The smart header script manages scroll direction, fixed state, and initial page offset.'
-);
+$headerTemplate = file_get_contents($root . '/templates/layout/header.php');
 
 $assert(
     is_string($headerTemplate)
-        && str_contains($headerTemplate, 'data-smart-header')
-        && str_contains($headerTemplate, 'data-header-primary')
-        && str_contains($headerTemplate, 'data-header-secondary'),
-    'The public header exposes the hooks required by the smart header behavior.'
+        && substr_count($headerTemplate, '<header') === 1
+        && !str_contains($headerTemplate, 'site-nav-categories')
+        && str_contains($headerTemplate, "route_url('search')")
+        && str_contains($headerTemplate, 'data-cart-count')
+        && str_contains($headerTemplate, 'data-ajax-language'),
+    'The single public header links to the catalogue and keeps cart updates and language switching.'
 );
-
-$assert(
-    is_string($headerStyles)
-        && str_contains($headerStyles, '.header-secondary.is-fixed')
-        && str_contains($headerStyles, '.header-secondary.is-hidden'),
-    'The shared header styles support fixed and hidden secondary header states.'
-);
-
 
 $assert(
     is_string($adminJavaScript)
@@ -84,7 +59,7 @@ $assert(
     'Category and product forms use protected PNG uploads with a bounded request size.'
 );
 
-$catalogTemplate = file_get_contents($root . '/templates/store/catalog.php');
+$catalogTemplate = file_get_contents($root . '/templates/store/search.php');
 $productCardTemplate = file_get_contents($root . '/templates/components/product-card.php');
 $cartTemplate = file_get_contents($root . '/templates/store/cart.php');
 
@@ -96,17 +71,17 @@ $assert(
         && str_contains($productCardTemplate, 'product_effective_price_cents')
         && is_string($cartTemplate)
         && str_contains($cartTemplate, 'cart-original-price'),
-    'Catalogue and search pages share the same discounted product card rendering.'
+    'Catalogue search renders discounted product cards and the cart shows original prices.'
 );
 
 $loginJavaScript = file_get_contents($root . '/public_html/js/login.js');
-$headerTemplate = file_get_contents($root . '/templates/layout/header.php');
+$homeTemplate = file_get_contents($root . '/templates/home/page.php');
 $assert(
     is_string($loginJavaScript)
         && str_contains($loginJavaScript, 'value === "bedrock"')
-        && is_string($headerTemplate)
-        && str_contains($headerTemplate, "assets/ip.png")
-        && str_contains($headerTemplate, "app.bedrock_server_ip"),
+        && is_string($homeTemplate)
+        && str_contains($homeTemplate, "data-copy-value")
+        && str_contains($homeTemplate, "app.bedrock_server_ip"),
     'Bedrock login behavior and dual server addresses are present.'
 );
 

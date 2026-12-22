@@ -1,24 +1,29 @@
 :root {
-    --bg: #0b0e13;
-    --surface: #13161c;
-    --surface-2: #1a1e27;
-    --border: #272c38;
-    --text: #f7f8fb;
-    --muted: #a4a9b6;
-    --subtle: #727987;
-    --primary: #6c5ce7;
-    --primary-dark: #5645cb;
-    --accent: #4a9fb5;
-    --success: #4caf7e;
-    --danger: #e15567;
+    --bg: #12363c;
+    --header: #102c36;
+    --surface: #103f47;
+    --surface-2: #193843;
+    --surface-hover: #285460;
+    --border: #447985;
+    --text: #f0fafb;
+    --muted: #c3d9de;
+    --subtle: #abc9d1;
+    --primary: #245c64;
+    --primary-dark: #193843;
+    --accent: #a4e6ed;
+    --button-border: #6ab3ca;
+    --success: #8cdeb1;
+    --danger: #ff9aab;
+    --danger-fill: #a7354a;
     --discord: #5865f2;
     --text-gray: var(--muted);
     --success-green: var(--success);
-    --radius: 1rem;
-    --shadow: 0 18px 50px rgba(0, 0, 0, .3);
-    --container: 87.5rem;
+    --radius: 0;
+    --shadow: 0 4px var(--header);
+    --container: 82.5rem;
     --gutter: 1.5rem;
-    font-family: Poppins, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --display-font: Silkscreen, ui-monospace, monospace;
+    font-family: "Open Sans", system-ui, sans-serif;
     color-scheme: dark;
 }
 
@@ -94,5 +99,43 @@ button {
 @media (max-width: 680px) {
     :root { 
         --gutter: 1rem; 
+    }
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--display-font);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body:not(.page-home) {
+    isolation: isolate;
+}
+
+body:not(.page-home)::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background: var(--bg) url("../assets/atlantic-interior-ocean.gif") center top / cover no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+    content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:not(.page-home)::before {
+        background-image: url("../assets/atlantic-interior-ocean.png");
     }
 }

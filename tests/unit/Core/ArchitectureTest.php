@@ -32,11 +32,11 @@ $assert(
 
 $assert(
     is_file($root . '/controllers/Admin/admin.php')
-        && is_file($root . '/controllers/Store/catalog.php')
+        && is_file($root . '/controllers/Store/search.php')
         && is_file($root . '/controllers/Site/home.php')
         && is_file($root . '/templates/admin/catalog/products/index.php')
         && is_file($root . '/templates/admin/commerce/orders/index.php')
         && is_file($root . '/templates/layout/head.php')
-        && is_file($root . '/templates/store/catalog.php'),
+        && is_file($root . '/templates/store/search.php'),
     'Controllers and views follow the same domain-oriented organization as application modules.'
 );

@@ -11,9 +11,7 @@
     margin-inline: auto;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 1.1rem;
     background: var(--surface);
-    box-shadow: var(--shadow);
 }
 
 .faq-item + .faq-item {
@@ -57,7 +55,7 @@
 }
 
 .faq-item[open] summary {
-    background: rgba(108, 92, 231, .08);
+    background: rgba(106, 179, 202, .08);
 }
 
 .faq-item[open] summary i {

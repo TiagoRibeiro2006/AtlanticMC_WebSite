@@ -7,7 +7,7 @@ $faqController = file_get_contents($root . '/controllers/Site/faq.php');
 $faqStyles = file_get_contents($root . '/public_html/css/pages/faq.css');
 $footerTemplate = file_get_contents($root . '/templates/layout/footer.php');
 $legalTemplate = file_get_contents($root . '/templates/site/legal.php');
-$homePage = file_get_contents($root . '/public_html/index.php');
+$homePage = file_get_contents($root . '/templates/home/page.php');
 $publicHtaccess = file_get_contents($root . '/public_html/.htaccess');
 
 $assert(
@@ -54,10 +54,9 @@ $assert(
 
 $assert(
     is_string($homePage)
-        && str_contains($homePage, "home.about_faq_prompt")
-        && str_contains($homePage, "route_url('faq')")
-        && strpos($homePage, "home.about_tag_community") < strpos($homePage, "home.about_faq_prompt"),
-    'The first About section shows the community highlight before the FAQ prompt.'
+        && str_contains($homePage, "home.menu_help")
+        && str_contains($homePage, "route_url('faq')"),
+    'The homepage menu links to the FAQ.'
 );
 
 $assert(

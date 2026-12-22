@@ -10,7 +10,7 @@ $errorPages = file_get_contents($root . '/app/Core/Routing/error_pages.php');
 $headTemplate = file_get_contents($root . '/templates/layout/head.php');
 $router = file_get_contents($root . '/router.php');
 $publicRouter = file_get_contents($root . '/app/Core/Routing/public_router.php');
-$catalogController = file_get_contents($root . '/controllers/Store/catalog.php');
+$categoryController = file_get_contents($root . '/controllers/Store/category.php');
 $publicHtaccess = file_get_contents($root . '/public_html/.htaccess');
 $portugueseTranslations = require $root . '/translations/pt.php';
 $englishTranslations = require $root . '/translations/en.php';
@@ -42,7 +42,7 @@ $assert(
     is_string($errorPages)
         && substr_count($router ?: '', 'render_not_found_page()') >= 1
         && substr_count($publicRouter ?: '', 'render_not_found_page()') >= 1
-        && substr_count($catalogController ?: '', 'render_not_found_page()') >= 1
+        && substr_count($categoryController ?: '', 'render_not_found_page()') >= 1
         && is_string($publicHtaccess)
         && str_contains($publicHtaccess, 'ErrorDocument 404 /404.php'),
     'Development, application and Apache routing converge on the same custom 404 response.'

@@ -1,9 +1,7 @@
 .admin-page {
     min-height: 100vh;
     padding: clamp(1rem, 3vw, 2.5rem);
-    background:
-        radial-gradient(circle at 15% 0%, rgba(108, 92, 231, .18), transparent 32rem),
-        var(--bg);
+    background: var(--bg);
 }
 
 .admin-shell {
@@ -62,7 +60,6 @@
     gap: .625rem;
     padding: .75rem 1rem;
     border: 1px solid var(--border);
-    border-radius: .75rem;
     background: rgba(255, 255, 255, .035);
     color: var(--muted);
     font-weight: 700;
@@ -73,7 +70,7 @@
 .admin-navigation-link:hover,
 .admin-navigation-link.is-active {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .16);
+    background: rgba(106, 179, 202, .16);
     color: var(--text);
     transform: translateY(-.125rem);
 }
@@ -86,9 +83,7 @@
 .admin-panel {
     padding: clamp(1rem, 2vw, 1.5rem);
     border: 1px solid var(--border);
-    border-radius: 1rem;
-    background: rgba(19, 22, 28, .96);
-    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .18);
+    background: rgba(16, 63, 71, .96);
 }
 
 .admin-setup-panel {
@@ -100,7 +95,6 @@
     margin-top: 1rem;
     padding: 1rem;
     overflow-x: auto;
-    border-radius: .75rem;
     background: var(--bg);
     color: var(--accent);
 }
@@ -138,9 +132,7 @@
     width: 4rem;
     height: 4rem;
     place-items: center;
-    border-radius: 1rem;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    box-shadow: 0 1rem 2.5rem rgba(108, 92, 231, .28);
+    background: var(--primary);
     font-size: 1.5rem;
 }
 
@@ -168,7 +160,6 @@
     place-items: center;
     transform: translateY(-50%);
     border: 0;
-    border-radius: .5rem;
     background: transparent;
     color: var(--muted);
     cursor: pointer;
@@ -226,8 +217,7 @@
     gap: .25rem;
     padding: 1.25rem;
     border: 1px solid var(--border);
-    border-radius: 1rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
+    background: var(--surface);
 }
 
 .admin-metric span,
@@ -257,13 +247,12 @@
     gap: .75rem;
     padding: .875rem;
     border: 1px solid var(--border);
-    border-radius: .75rem;
     text-decoration: none;
 }
 
 .admin-quick-actions a:hover {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .1);
+    background: rgba(106, 179, 202, .1);
 }
 
 .admin-revenue-total {
@@ -296,7 +285,6 @@
     min-height: 2.75rem;
     padding: .65rem .8rem;
     border: 1px solid var(--border);
-    border-radius: .65rem;
     background: var(--surface-2);
     color: var(--text);
 }
@@ -366,19 +354,16 @@
     gap: 1rem;
     padding: 1.25rem;
     border: 1px solid var(--border);
-    border-radius: 1rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
+    background: var(--surface);
     color: var(--text);
     text-align: center;
     cursor: pointer;
-    box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .14);
     transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease, opacity .2s ease;
 }
 
 .admin-entity-card:hover {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .12);
-    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .22);
+    background: rgba(106, 179, 202, .12);
     transform: translateY(-.25rem);
 }
 
@@ -409,7 +394,6 @@
     width: 6rem;
     height: 6rem;
     place-items: center;
-    border-radius: 1rem;
     background: var(--bg);
 }
 
@@ -462,10 +446,8 @@ html.admin-dialog-open {
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 1.15rem;
     background: var(--surface);
     color: var(--text);
-    box-shadow: 0 2rem 6rem rgba(0, 0, 0, .62);
 }
 
 .admin-dialog::backdrop {
@@ -525,7 +507,6 @@ html.admin-dialog-open {
     appearance: none;
     place-items: center;
     border: 1px solid var(--border);
-    border-radius: .75rem;
     background: rgba(255, 255, 255, .04);
     color: var(--muted);
     cursor: pointer;
@@ -534,7 +515,7 @@ html.admin-dialog-open {
 
 .admin-dialog-close:hover {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .13);
+    background: rgba(106, 179, 202, .13);
     color: var(--text);
 }
 
@@ -546,7 +527,7 @@ html.admin-dialog-open {
 .admin-dialog-actions {
     flex-wrap: wrap;
     border-top: 1px solid var(--border);
-    background: rgba(11, 14, 19, .58);
+    background: rgba(16, 44, 54, .58);
 }
 
 .admin-dialog-actions-spacer {
@@ -650,14 +631,12 @@ html.admin-dialog-open {
     justify-content: space-between;
     gap: 1rem;
     padding: .65rem .75rem;
-    border-radius: .6rem;
     background: var(--surface-2);
 }
 
 .admin-status {
     width: fit-content;
     padding: .2rem .55rem;
-    border-radius: 999rem;
     background: rgba(255, 255, 255, .08);
     font-size: .78rem;
 }
@@ -841,7 +820,6 @@ html.admin-dialog-open {
     gap: 1rem;
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: .8rem;
     background: rgba(255, 255, 255, .025);
 }
 
@@ -852,7 +830,6 @@ html.admin-dialog-open {
     place-items: center;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: .8rem;
     background: var(--bg);
 }
 
@@ -891,8 +868,7 @@ html.admin-dialog-open {
     margin-top: 1rem;
     padding: .8rem 1rem;
     border: 1px solid var(--border);
-    border-radius: .75rem;
-    background: rgba(108, 92, 231, .08);
+    background: rgba(106, 179, 202, .08);
     color: var(--muted);
 }
 
@@ -931,7 +907,6 @@ html.admin-dialog-open {
 .admin-discount-control {
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: .8rem;
     background: rgba(255, 255, 255, .02);
 }
 
@@ -1023,8 +998,7 @@ html.admin-dialog-open {
     min-height: 18rem;
     padding: .85rem;
     border: 1px solid var(--border);
-    border-radius: .9rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .018));
+    background: var(--surface);
     transition: border-color .16s ease, transform .16s ease, opacity .16s ease, background .16s ease;
 }
 
@@ -1042,7 +1016,7 @@ html.admin-dialog-open {
 
 .admin-recommended-slot.is-drag-target {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .12);
+    background: rgba(106, 179, 202, .12);
     transform: translateY(-.15rem);
 }
 
@@ -1066,7 +1040,6 @@ html.admin-dialog-open {
     width: 2rem;
     height: 2rem;
     place-items: center;
-    border-radius: .5rem;
     color: var(--muted);
 }
 
@@ -1081,7 +1054,6 @@ html.admin-dialog-open {
     height: 7.25rem;
     place-items: center;
     overflow: hidden;
-    border-radius: .75rem;
     background: rgba(7, 10, 15, .58);
 }
 
@@ -1155,7 +1127,6 @@ html.admin-dialog-open {
     gap: .55rem;
     padding: 1rem;
     border: 1px dashed var(--border);
-    border-radius: .75rem;
     background: rgba(255, 255, 255, .018);
     color: var(--muted);
     text-align: center;
@@ -1165,7 +1136,7 @@ html.admin-dialog-open {
 
 .admin-recommended-empty-action:hover {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .08);
+    background: rgba(106, 179, 202, .08);
     color: var(--text);
 }
 
@@ -1174,8 +1145,7 @@ html.admin-dialog-open {
     width: 3rem;
     height: 3rem;
     place-items: center;
-    border-radius: .8rem;
-    background: rgba(108, 92, 231, .14);
+    background: rgba(106, 179, 202, .14);
     color: var(--accent);
     font-size: 1.15rem;
 }
@@ -1221,12 +1191,11 @@ html.admin-dialog-open {
     gap: .8rem;
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: .9rem;
     background: rgba(255, 255, 255, .018);
 }
 
 .admin-home-layout-zone-block--banner {
-    background: linear-gradient(135deg, rgba(255, 186, 50, .045), rgba(108, 92, 231, .035));
+    background: var(--surface);
 }
 
 .admin-home-layout-zone-heading {
@@ -1272,15 +1241,13 @@ html.admin-dialog-open {
     place-items: stretch;
     padding: .65rem;
     border: 1px dashed rgba(255, 190, 62, .36);
-    border-radius: .8rem;
     background: rgba(8, 11, 16, .36);
 }
 
 .admin-home-banner-zone.is-drag-target,
 .admin-home-category-grid.is-drag-target {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .09);
-    box-shadow: 0 0 0 3px rgba(108, 92, 231, .08) inset;
+    background: rgba(106, 179, 202, .09);
 }
 
 .admin-home-category-grid {
@@ -1290,7 +1257,6 @@ html.admin-dialog-open {
     min-height: 8rem;
     padding: .65rem;
     border: 1px dashed transparent;
-    border-radius: .8rem;
 }
 
 .admin-home-category-card {
@@ -1303,8 +1269,7 @@ html.admin-dialog-open {
     min-height: 6.45rem;
     padding: .7rem;
     border: 1px solid var(--border);
-    border-radius: .78rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+    background: var(--surface);
     cursor: grab;
     transition: transform .16s ease, opacity .16s ease, border-color .16s ease, background .16s ease;
 }
@@ -1314,9 +1279,7 @@ html.admin-dialog-open {
     min-height: 6.4rem;
     padding: .8rem 1rem;
     border-color: rgba(255, 190, 62, .2);
-    background:
-        radial-gradient(circle at 12% 50%, rgba(255, 191, 64, .08), transparent 32%),
-        rgba(255, 255, 255, .035);
+    background: rgba(255, 255, 255, .035);
 }
 
 .admin-home-category-card:active {
@@ -1329,7 +1292,7 @@ html.admin-dialog-open {
 
 .admin-home-category-card.is-drag-target {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .12);
+    background: rgba(106, 179, 202, .12);
     transform: translateY(-.12rem);
 }
 
@@ -1343,7 +1306,6 @@ html.admin-dialog-open {
     height: 4.4rem;
     place-items: center;
     overflow: hidden;
-    border-radius: .65rem;
     background: rgba(6, 9, 14, .58);
 }
 
@@ -1383,7 +1345,6 @@ html.admin-dialog-open {
     width: fit-content;
     margin-top: .16rem;
     padding: .16rem .4rem;
-    border-radius: 999rem;
     background: rgba(225, 85, 103, .14);
     color: #ff9baa;
     font-size: .62rem;
@@ -1395,7 +1356,6 @@ html.admin-dialog-open {
     width: 2rem;
     height: 2rem;
     place-items: center;
-    border-radius: .55rem;
     color: var(--muted);
 }
 
@@ -1471,7 +1431,6 @@ html.admin-dialog-open {
     gap: .45rem;
     padding: .45rem .7rem;
     border: 1px solid var(--border);
-    border-radius: 999rem;
     background: rgba(255, 255, 255, .035);
     color: var(--muted);
     font-size: .78rem;
@@ -1527,8 +1486,7 @@ html.admin-dialog-open {
     padding: 1rem 1rem .95rem 2.95rem;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: .9rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .018));
+    background: var(--surface);
 }
 
 .admin-analytics-kpis article > i {
@@ -1620,8 +1578,7 @@ html.admin-dialog-open {
     right: -4rem;
     width: 16rem;
     height: 16rem;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(74, 159, 181, .13), transparent 68%);
+    background: var(--surface);
     content: '';
     pointer-events: none;
 }
@@ -1651,7 +1608,6 @@ html.admin-dialog-open {
 .admin-legend-dot {
     width: .55rem;
     height: .55rem;
-    border-radius: 999rem;
     background: var(--primary);
 }
 
@@ -1664,7 +1620,7 @@ html.admin-dialog-open {
 }
 
 .admin-legend-dot--revenue {
-    background: linear-gradient(180deg, var(--accent), #298fa7);
+    background: var(--accent);
 }
 
 .admin-legend-dot--orders {
@@ -1720,17 +1676,15 @@ html.admin-dialog-open {
     width: min(1rem, 34%);
     min-height: .25rem;
     height: var(--bar-height);
-    border-radius: .3rem .3rem .12rem .12rem;
     transition: height .25s ease, opacity .2s ease;
 }
 
 .admin-traffic-bar--views {
-    background: linear-gradient(180deg, var(--accent), rgba(74, 159, 181, .45));
-    box-shadow: 0 0 1rem rgba(74, 159, 181, .16);
+    background: var(--accent);
 }
 
 .admin-traffic-bar--sessions {
-    background: linear-gradient(180deg, var(--primary), rgba(108, 92, 231, .4));
+    background: var(--primary);
 }
 
 .admin-traffic-day strong {
@@ -1805,8 +1759,7 @@ html.admin-dialog-open {
     width: min(1.55rem, 62%);
     min-height: .22rem;
     height: var(--bar-height);
-    border-radius: .4rem .4rem .14rem .14rem;
-    background: linear-gradient(180deg, var(--accent), rgba(74, 159, 181, .35));
+    background: var(--accent);
 }
 
 .admin-sales-bar-wrap i {
@@ -1815,10 +1768,8 @@ html.admin-dialog-open {
     left: 50%;
     width: .42rem;
     height: .42rem;
-    border: 2px solid rgba(19, 22, 28, .96);
-    border-radius: 50%;
+    border: 2px solid rgba(16, 63, 71, .96);
     background: #ffb82b;
-    box-shadow: 0 0 .75rem rgba(255, 184, 43, .35);
     transform: translate(-50%, 50%);
 }
 
@@ -1856,7 +1807,6 @@ html.admin-dialog-open {
     min-height: 3.2rem;
     padding: .65rem 1rem;
     border: 1px solid var(--border);
-    border-radius: .75rem;
     background: rgba(255, 255, 255, .035);
 }
 
@@ -1866,8 +1816,8 @@ html.admin-dialog-open {
 
 .admin-funnel-step--cart {
     width: 78%;
-    border-color: rgba(108, 92, 231, .45);
-    background: rgba(108, 92, 231, .09);
+    border-color: rgba(106, 179, 202, .45);
+    background: rgba(106, 179, 202, .09);
 }
 
 .admin-funnel-step--sales {
@@ -1920,7 +1870,6 @@ html.admin-dialog-open {
     height: 1.75rem;
     place-items: center;
     border: 1px solid var(--border);
-    border-radius: .5rem;
     background: rgba(255, 255, 255, .035);
     color: var(--subtle);
     font-size: .68rem;
@@ -1960,7 +1909,6 @@ html.admin-dialog-open {
     height: .2rem;
     margin-top: .3rem;
     overflow: hidden;
-    border-radius: 999rem;
     background: rgba(255, 255, 255, .055);
 }
 
@@ -1970,8 +1918,7 @@ html.admin-dialog-open {
     display: block;
     width: var(--rank-width);
     height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, var(--primary), var(--accent));
+    background: var(--primary);
 }
 
 .admin-category-performance {
@@ -2047,7 +1994,6 @@ html.admin-dialog-open {
     height: .55rem;
     margin-bottom: 1rem;
     overflow: hidden;
-    border-radius: 999rem;
     background: rgba(255, 255, 255, .05);
 }
 
@@ -2098,7 +2044,6 @@ html.admin-dialog-open {
     align-items: center;
     gap: .55rem;
     padding: .5rem .6rem;
-    border-radius: .6rem;
     background: rgba(255, 255, 255, .025);
 }
 
@@ -2129,7 +2074,6 @@ html.admin-dialog-open {
     width: .5rem;
     height: .5rem;
     flex: 0 0 .5rem;
-    border-radius: 50%;
 }
 
 .admin-coupon-analytics-list code {
@@ -2262,7 +2206,6 @@ html.admin-dialog-open {
     min-width: 12rem;
     padding: .65rem .85rem;
     border: 1px solid rgba(74, 159, 181, .28);
-    border-radius: .75rem;
     background: rgba(74, 159, 181, .06);
     text-align: right;
 }
@@ -2303,7 +2246,6 @@ html.admin-dialog-open {
     gap: 1rem;
     padding: .85rem 1rem;
     border: 1px solid var(--border);
-    border-radius: .85rem;
     background: rgba(255, 255, 255, .025);
 }
 
@@ -2339,9 +2281,8 @@ html.admin-dialog-open {
 
 .admin-analytics-period.is-active {
     border-color: var(--primary);
-    background: rgba(108, 92, 231, .14);
+    background: rgba(106, 179, 202, .14);
     color: var(--text);
-    box-shadow: 0 0 0 1px rgba(108, 92, 231, .12) inset;
 }
 
 .admin-analytics-grid--four {
@@ -2388,7 +2329,6 @@ html.admin-dialog-open {
     height: 2.15rem;
     place-items: center;
     border: 1px solid rgba(255, 190, 62, .28);
-    border-radius: .6rem;
     background: rgba(255, 190, 62, .07);
     color: #ffc44d;
     cursor: pointer;
@@ -2420,7 +2360,6 @@ html.admin-dialog-open {
     margin-top: .12rem;
     padding: .16rem .42rem;
     border: 1px solid rgba(255, 190, 62, .22);
-    border-radius: 999rem;
     background: rgba(255, 190, 62, .08);
     color: #ffc44d;
     font-size: .58rem;
@@ -2456,7 +2395,6 @@ html.admin-dialog-open {
     position: relative;
     z-index: 3;
     flex: 0 0 auto;
-    box-shadow: 0 -0.75rem 1.8rem rgba(0, 0, 0, .18);
 }
 
 .admin-home-banner-preview-wrap {
@@ -2471,9 +2409,7 @@ html.admin-dialog-open {
 }
 
 .admin-home-banner-preview {
-    --preview-start: #19214a;
-    --preview-end: #50357a;
-    --preview-accent: #8f7cff;
+    --preview-accent: var(--accent);
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(10rem, .58fr);
@@ -2482,41 +2418,28 @@ html.admin-dialog-open {
     overflow: hidden;
     padding: 1.45rem 1.6rem;
     border: 1px solid rgba(255, 255, 255, .12);
-    border-radius: 1rem;
-    background:
-        radial-gradient(circle at 78% 50%, rgba(255, 255, 255, .12), transparent 28%),
-        linear-gradient(135deg, var(--preview-start), var(--preview-end));
-    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .22);
+    border-inline-start: 4px solid var(--preview-accent);
+    background: var(--surface);
 }
 
 .admin-home-banner-preview[data-style="atlantic"] {
-    --preview-start: #061a2d;
-    --preview-end: #0b4f70;
-    --preview-accent: #55d5ff;
+    --preview-accent: #80d7ee;
 }
 
 .admin-home-banner-preview[data-style="sunset"] {
-    --preview-start: #5b2507;
-    --preview-end: #b94b0d;
-    --preview-accent: #ffd34d;
+    --preview-accent: #ffd28b;
 }
 
 .admin-home-banner-preview[data-style="emerald"] {
-    --preview-start: #06372d;
-    --preview-end: #0b6d55;
-    --preview-accent: #65e3b9;
+    --preview-accent: #8cdeb1;
 }
 
 .admin-home-banner-preview[data-style="violet"] {
-    --preview-start: #251445;
-    --preview-end: #633aa0;
-    --preview-accent: #ba98ff;
+    --preview-accent: #d3baff;
 }
 
 .admin-home-banner-preview[data-style="crimson"] {
-    --preview-start: #4c101e;
-    --preview-end: #9b2743;
-    --preview-accent: #ff8aa5;
+    --preview-accent: #ffabbc;
 }
 
 .admin-home-banner-preview-watermark {
@@ -2587,7 +2510,6 @@ html.admin-dialog-open {
     width: min(9.5rem, 82%);
     height: 8.5rem;
     object-fit: contain;
-    filter: drop-shadow(0 .85rem 1.25rem rgba(0, 0, 0, .4));
 }
 
 .admin-home-banner-preview[data-image-side="left"] .admin-home-banner-preview-copy {
@@ -2620,7 +2542,6 @@ html.admin-dialog-open {
     gap: .95rem;
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: .9rem;
     background: rgba(255, 255, 255, .02);
 }
 
@@ -2638,7 +2559,6 @@ html.admin-dialog-open {
     height: 2rem;
     flex: 0 0 2rem;
     place-items: center;
-    border-radius: .58rem;
     background: rgba(255, 190, 62, .09);
     color: #ffc44d;
 }
@@ -2669,7 +2589,6 @@ html.admin-dialog-open {
     gap: .7rem;
     padding: .75rem;
     border: 1px solid var(--border);
-    border-radius: .72rem;
     background: rgba(255, 255, 255, .025);
     cursor: pointer;
 }
@@ -2744,21 +2663,15 @@ html.admin-dialog-open {
 }
 
 .admin-home-banner-preview[data-style="auto"][data-theme="rubis"] {
-    --preview-start: #55172d;
-    --preview-end: #b32955;
-    --preview-accent: #f05c8b;
+    --preview-accent: #ffabbc;
 }
 
 .admin-home-banner-preview[data-style="auto"][data-theme="keys"] {
-    --preview-start: #083d50;
-    --preview-end: #167996;
-    --preview-accent: #5ed6f5;
+    --preview-accent: var(--accent);
 }
 
 .admin-home-banner-preview[data-style="auto"][data-theme="boosters"] {
-    --preview-start: #741a3a;
-    --preview-end: #c72e58;
-    --preview-accent: #ff6b98;
+    --preview-accent: #ffabbc;
 }
 
 .admin-home-banner-preview[data-image-side="left"] {
@@ -2778,7 +2691,6 @@ html.admin-dialog-open {
     gap: .55rem;
     padding: .65rem .9rem;
     border: 1px solid var(--border);
-    border-radius: .7rem;
     font-size: .75rem;
     font-weight: 800;
     text-decoration: none;
@@ -2787,7 +2699,6 @@ html.admin-dialog-open {
 .admin-site-state-dot {
     width: .5rem;
     height: .5rem;
-    border-radius: 50%;
 }
 
 .admin-site-state--online {
@@ -2797,7 +2708,6 @@ html.admin-dialog-open {
 
 .admin-site-state--online .admin-site-state-dot {
     background: #2ecc71;
-    box-shadow: 0 0 0 .3rem rgba(46, 204, 113, .09);
 }
 
 .admin-site-state--maintenance {
@@ -2808,7 +2718,6 @@ html.admin-dialog-open {
 
 .admin-site-state--maintenance .admin-site-state-dot {
     background: #ffbd3e;
-    box-shadow: 0 0 0 .3rem rgba(255, 189, 62, .09);
 }
 
 .admin-maintenance-integrity {
@@ -2824,9 +2733,7 @@ html.admin-dialog-open {
     overflow: hidden;
     padding: clamp(1.25rem, 3vw, 2rem);
     border: 1px solid var(--border);
-    border-radius: 1.15rem;
-    background: rgba(19, 22, 28, .96);
-    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .16);
+    background: rgba(16, 63, 71, .96);
 }
 
 .admin-maintenance-status::before {
@@ -2851,7 +2758,6 @@ html.admin-dialog-open {
     height: 4.25rem;
     place-items: center;
     border: 1px solid var(--border);
-    border-radius: 1.1rem;
     background: rgba(255, 255, 255, .035);
     font-size: 1.35rem;
 }
@@ -2862,7 +2768,6 @@ html.admin-dialog-open {
     right: .65rem;
     width: .5rem;
     height: .5rem;
-    border-radius: 50%;
 }
 
 .is-online .admin-maintenance-status-icon {
@@ -2871,7 +2776,6 @@ html.admin-dialog-open {
 
 .is-online .admin-maintenance-status-icon span {
     background: #2ecc71;
-    box-shadow: 0 0 0 .3rem rgba(46, 204, 113, .08);
 }
 
 .is-maintenance .admin-maintenance-status-icon {
@@ -2880,7 +2784,6 @@ html.admin-dialog-open {
 
 .is-maintenance .admin-maintenance-status-icon span {
     background: #ffbd3e;
-    box-shadow: 0 0 0 .3rem rgba(255, 189, 62, .08);
 }
 
 .admin-maintenance-status-copy h3,
@@ -2950,9 +2853,8 @@ html.admin-dialog-open {
     height: 2.7rem;
     flex: 0 0 2.7rem;
     place-items: center;
-    border: 1px solid rgba(108, 92, 231, .22);
-    border-radius: .75rem;
-    background: rgba(108, 92, 231, .08);
+    border: 1px solid rgba(106, 179, 202, .22);
+    background: rgba(106, 179, 202, .08);
     color: var(--accent);
 }
 
@@ -2967,7 +2869,6 @@ html.admin-dialog-open {
     gap: .2rem;
     padding: .85rem .95rem;
     border: 1px solid var(--border);
-    border-radius: .75rem;
     background: rgba(255, 255, 255, .025);
 }
 
@@ -2998,7 +2899,6 @@ html.admin-dialog-open {
     gap: .8rem;
     padding: .85rem .95rem;
     border: 1px solid var(--border);
-    border-radius: .75rem;
     background: rgba(255, 255, 255, .025);
 }
 
@@ -3057,7 +2957,6 @@ html.admin-dialog-open {
     min-width: 0;
     padding: .65rem .75rem;
     border: 1px solid var(--border);
-    border-radius: .7rem;
     background: rgba(255, 255, 255, .025);
     color: var(--subtle);
 }
@@ -3068,7 +2967,6 @@ html.admin-dialog-open {
     height: 1.65rem;
     flex: 0 0 1.65rem;
     place-items: center;
-    border-radius: .5rem;
     background: rgba(255, 255, 255, .05);
     font-size: .7rem;
     font-weight: 900;
@@ -3082,8 +2980,8 @@ html.admin-dialog-open {
 }
 
 .admin-maintenance-stepper li.is-active {
-    border-color: rgba(108, 92, 231, .4);
-    background: rgba(108, 92, 231, .1);
+    border-color: rgba(106, 179, 202, .4);
+    background: rgba(106, 179, 202, .1);
     color: var(--text);
 }
 
@@ -3109,7 +3007,6 @@ html.admin-dialog-open {
     align-content: start;
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: .9rem;
     background: rgba(255, 255, 255, .02);
 }
 
@@ -3134,8 +3031,7 @@ html.admin-dialog-open {
     gap: .75rem;
     padding: .8rem .9rem;
     border: 1px solid var(--border);
-    border-radius: .75rem;
-    background: rgba(11, 14, 19, .42);
+    background: rgba(16, 44, 54, .42);
     color: var(--muted);
     font-size: .8rem;
     line-height: 1.5;
@@ -3175,7 +3071,6 @@ html.admin-dialog-open {
 .admin-maintenance-confirmation-copy code {
     padding: .65rem .9rem;
     border: 1px solid rgba(255, 190, 62, .2);
-    border-radius: .65rem;
     background: rgba(255, 190, 62, .07);
     color: #ffca61;
     font-size: .9rem;
@@ -3198,9 +3093,8 @@ html.admin-dialog-open {
     width: 3rem;
     height: 3rem;
     place-items: center;
-    border: 1px solid rgba(108, 92, 231, .24);
-    border-radius: .8rem;
-    background: rgba(108, 92, 231, .09);
+    border: 1px solid rgba(106, 179, 202, .24);
+    background: rgba(106, 179, 202, .09);
     color: var(--accent);
 }
 
@@ -3260,4 +3154,19 @@ html.admin-dialog-open {
         justify-items: center;
         text-align: center;
     }
+}
+
+.admin-navigation-link {
+    font-family: var(--display-font);
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
+
+.admin-topbar,
+.admin-panel {
+    border-block-start: 2px solid var(--border);
+}
+
+.admin-topbar {
+    padding-top: 1rem;
 }

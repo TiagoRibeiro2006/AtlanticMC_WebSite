@@ -1,7 +1,5 @@
 .page-not-found {
-    background:
-        radial-gradient(circle at 50% 18%, rgba(108, 92, 231, .18), transparent 32rem),
-        var(--bg);
+    background: var(--bg);
 }
 
 .not-found-main {
@@ -20,11 +18,7 @@
     padding: clamp(2rem, 5vw, 4.5rem);
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: clamp(1rem, 2vw, 1.5rem);
-    background:
-        linear-gradient(135deg, rgba(108, 92, 231, .08), transparent 42%),
-        var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--surface);
 }
 
 .not-found::before,
@@ -32,7 +26,7 @@
     position: absolute;
     width: 15rem;
     height: 15rem;
-    border: 1px solid rgba(108, 92, 231, .16);
+    border: 1px solid rgba(106, 179, 202, .16);
     content: "";
     transform: rotate(45deg);
 }
@@ -76,11 +70,7 @@
     aspect-ratio: 1;
     place-items: center;
     border: 1px solid rgba(255, 255, 255, .11);
-    border-radius: 2rem;
-    background: linear-gradient(145deg, rgba(108, 92, 231, .24), rgba(74, 159, 181, .08));
-    box-shadow:
-        0 1.5rem 4rem rgba(0, 0, 0, .34),
-        inset 0 0 3rem rgba(108, 92, 231, .08);
+    background: var(--surface);
     transform: rotate(-4deg);
 }
 
@@ -94,12 +84,10 @@
 
 .not-found-cube::before {
     inset: 12%;
-    border-radius: 1.3rem;
 }
 
 .not-found-cube::after {
     inset: -1rem;
-    border-radius: 2.5rem;
 }
 
 .not-found-cube span:nth-child(1) {
@@ -107,7 +95,7 @@
     height: 2.5rem;
     top: -1.15rem;
     left: 1.75rem;
-    background: rgba(108, 92, 231, .18);
+    background: rgba(106, 179, 202, .18);
 }
 
 .not-found-cube span:nth-child(2) {
@@ -123,7 +111,7 @@
     height: 2rem;
     right: 1.4rem;
     bottom: -1.1rem;
-    background: rgba(108, 92, 231, .14);
+    background: rgba(106, 179, 202, .14);
 }
 
 .not-found-cube span:nth-child(4) {
@@ -135,8 +123,8 @@
 }
 
 .not-found-cube img {
+    image-rendering: pixelated;
     width: 54%;
-    filter: drop-shadow(0 .8rem 1.4rem rgba(0, 0, 0, .35));
     transform: rotate(4deg);
 }
 
@@ -144,10 +132,9 @@
     display: inline-flex;
     margin-bottom: .85rem;
     padding: .35rem .65rem;
-    border: 1px solid rgba(108, 92, 231, .35);
-    border-radius: 999rem;
-    background: rgba(108, 92, 231, .1);
-    color: #b9b0ff;
+    border: 1px solid rgba(106, 179, 202, .35);
+    background: rgba(106, 179, 202, .1);
+    color: var(--accent);
     font-size: .76rem;
     font-weight: 800;
     letter-spacing: .12em;
@@ -209,7 +196,6 @@
 
     .not-found-cube {
         width: clamp(7.5rem, 28vw, 10rem);
-        border-radius: 1.5rem;
     }
 
     .not-found-copy h1,
