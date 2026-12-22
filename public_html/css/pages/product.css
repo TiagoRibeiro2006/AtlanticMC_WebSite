@@ -6,7 +6,9 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid var(--border);
-    background: var(--surface);
+    border-radius: .65rem;
+    overflow: hidden;
+    background: rgb(10 30 39 / 86%);
 }
 
 .product-detail-image {
@@ -14,7 +16,7 @@
     min-height: 15rem;
     place-items: center;
     padding: 2rem;
-    background: #d7e8e8;
+    background: radial-gradient(ellipse at center, #245c64 0%, transparent 72%);
 }
 
 .product-detail-image img {
@@ -34,7 +36,7 @@
 
 .product-detail-price strong {
     margin-inline-start: .25rem;
-    color: var(--accent);
+    color: var(--secondary);
     font-size: 1.5rem;
 }
 

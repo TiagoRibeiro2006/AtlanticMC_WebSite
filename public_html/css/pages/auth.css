@@ -9,6 +9,7 @@
     width: min(31.25rem, 100%);
     padding: clamp(1.625rem, 6vw, 2.875rem);
     border: 1px solid var(--border);
+    border-radius: .65rem;
     background: var(--surface);
     text-align: center;
 }
@@ -42,8 +43,14 @@
 .login-avatar img {
     width: 7.25rem;
     height: 7.25rem;
-    border: 3px solid var(--primary);
+    padding: .35rem;
+    border: 2px solid var(--button-border);
+    border-radius: .65rem;
+    background: var(--header);
+    box-shadow: 0 0 1.25rem rgb(106 179 202 / 25%);
+    image-rendering: pixelated;
     object-fit: cover;
+    border-color: var(--secondary-hover);
 }
 
 .login-avatar i {
@@ -199,4 +206,14 @@
     .platform-selector {
         grid-template-columns: 1fr;
     }
+}
+
+.login-form .button--primary {
+    border-color: var(--secondary-hover);
+    background: var(--secondary);
+    color: var(--secondary-ink);
+}
+
+.login-form .button--primary:hover {
+    background: var(--secondary-hover);
 }

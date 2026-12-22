@@ -10,7 +10,8 @@
     display: flex;
     margin-bottom: 1.25rem;
     border: 1px solid var(--border);
-    background: var(--surface-2);
+    background: var(--secondary);
+    border-radius: .4rem;
 }
 
 .search-form:focus-within {
@@ -32,23 +33,23 @@
 .search-input-wrap input {
     width: 100%;
     padding: .65rem 1rem;
-    color: var(--text);
+    color: var(--secondary-ink);
 }
 
 .search-input-wrap input::placeholder {
-    color: var(--subtle);
+    color: #4b6269;
 }
 
 .search-submit {
     width: 3rem;
     flex-shrink: 0;
-    border-inline-start: 1px solid var(--border);
-    color: var(--accent);
+    border-inline-start: 1px solid var(--secondary-hover);
+    color: var(--secondary-ink);
     cursor: pointer;
 }
 
 .search-submit:hover {
-    background: var(--surface-hover);
+    background: var(--secondary-hover);
 }
 
 .catalog-layout {
@@ -122,15 +123,15 @@
 }
 
 .search-filter-chip.is-active {
-    border-color: var(--accent);
-    background: var(--primary);
-    color: var(--text);
+    border-color: var(--secondary);
+    background: var(--secondary);
+    color: var(--secondary-ink);
     font-weight: 700;
 }
 
 .search-filter-chip.is-active:not(.search-filter-discount)::after {
     margin-inline-start: auto;
-    color: var(--accent);
+    color: var(--secondary-ink);
     content: "✓" / "";
 }
 

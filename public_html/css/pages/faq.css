@@ -56,6 +56,8 @@
 
 .faq-item[open] summary {
     background: rgba(106, 179, 202, .08);
+    color: var(--secondary);
+    border-inline-start: 3px solid var(--secondary-hover);
 }
 
 .faq-item[open] summary i {

@@ -188,7 +188,10 @@
 }
 
 .summary-total span:last-child {
-    color: var(--accent);
+    color: var(--secondary-ink);
+    background: var(--secondary);
+    padding: .15rem .5rem;
+    border-radius: .35rem;
 }
 
 .summary-note {

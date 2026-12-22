@@ -16,7 +16,7 @@ $headerTemplate = file_get_contents($root . '/templates/layout/header.php');
 $assert(
     is_string($headerTemplate)
         && substr_count($headerTemplate, '<header') === 1
-        && !str_contains($headerTemplate, 'site-nav-categories')
+        && str_contains($headerTemplate, 'site-nav-categories')
         && str_contains($headerTemplate, "route_url('search')")
         && str_contains($headerTemplate, 'data-cart-count')
         && str_contains($headerTemplate, 'data-ajax-language'),

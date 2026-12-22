@@ -10,7 +10,7 @@ if ($serverDiscontinued) {
     <h1 id="home-title">Atlantic</h1>
     <div class="ocean-menu-actions">
         <a class="button button--primary" href="<?= e($playUrl) ?>"><?= e(t('home.menu_play')) ?></a>
-        <a class="button button--ghost" href="<?= e(route_url('search')) ?>"><?= e(t('home.menu_catalog')) ?></a>
+        <a class="button button--ghost ocean-menu-catalog" href="<?= e(route_url('search')) ?>"><?= e(t('home.menu_catalog')) ?></a>
         <a class="button button--ghost" href="<?= e(route_url('faq')) ?>"><?= e(t('home.menu_help')) ?></a>
     </div>
 </section>

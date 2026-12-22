@@ -44,9 +44,38 @@
     margin-top: .5rem;
 }
 
-.ocean-menu-actions .button {
-    border-color: var(--button-border);
-    box-shadow: inset 0 0 0 2px var(--surface-hover), 0 4px var(--header);
+.ocean-menu-actions .button--primary {
+    min-height: 3.25rem;
+    border-color: #9de3e3;
+    background: #a4e6ed;
+    color: #102c36;
+    box-shadow: 0 4px var(--header), 0 0 1.2rem rgb(164 230 237 / 25%);
+}
+
+.ocean-menu-actions .button--primary:hover {
+    background: #c7f7fa;
+}
+
+.ocean-menu-actions .button--ghost {
+    background: rgb(16 44 54 / 70%);
+    border-color: rgb(164 230 237 / 34%);
+}
+
+.ocean-menu-actions .button--ghost:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+}
+
+.ocean-menu-actions .ocean-menu-catalog {
+    color: var(--secondary-ink);
+    border-color: var(--secondary-hover);
+    background: var(--secondary);
+}
+
+.ocean-menu-actions .ocean-menu-catalog:hover {
+    color: var(--secondary-ink);
+    background: var(--secondary-hover);
+    border-color: var(--secondary);
 }
 
 .home-content {
@@ -58,6 +87,9 @@
 .home-section h2 {
     margin-bottom: 1.25rem;
     font-size: clamp(1.2rem, 3vw, 1.75rem);
+    color: var(--secondary);
+    border-inline-start: .2rem solid var(--secondary-hover);
+    padding-inline-start: .65rem;
 }
 
 .home-panel {

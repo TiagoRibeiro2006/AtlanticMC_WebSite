@@ -1,8 +1,24 @@
 <?php
 $localizedProduct = localized_product($product);
+$appearance = product_metadata($product);
+$glow = (string) ($appearance['color'] ?? '');
+
+if (preg_match('/^#[0-9a-f]{6}$/iD', $glow) !== 1) {
+    $glow = match ($appearance['theme'] ?? '') {
+        'dev' => '#63ce91',
+        'magma' => '#ee865c',
+        'atlantic' => '#62cef1',
+        default => '#5997a6',
+    };
+}
+
+$discountPercentage = product_discount_percentage($product);
 $productUrl = route_url('product', ['id' => (int) $product['id']]);
 ?>
-<article class="package" data-product-analytics data-product-id="<?= (int) $product['id'] ?>" data-product-analytics-endpoint="<?= e(url('ajax/product-interaction.php')) ?>">
+<article class="package" style="--product-glow: <?= e($glow) ?>" data-product-analytics data-product-id="<?= (int) $product['id'] ?>" data-product-analytics-endpoint="<?= e(url('ajax/product-interaction.php')) ?>">
+    <?php if ($discountPercentage !== null): ?>
+        <span class="package-discount-badge">−<?= $discountPercentage ?>%</span>
+    <?php endif; ?>
     <a class="image" href="<?= e($productUrl) ?>" aria-hidden="true" tabindex="-1">
         <div class="package-image-wrap">
             <img class="package-image-main" src="<?= e(url((string) $product['image'])) ?>" alt="" loading="lazy" decoding="async">
